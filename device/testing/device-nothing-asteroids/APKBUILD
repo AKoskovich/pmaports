@@ -1,0 +1,47 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="Alexander Koskovich <akoskovich@pm.me>"
+pkgname=device-nothing-asteroids
+pkgdesc="Nothing Phone (3a)"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	android-tools
+	firmware-nothing-asteroids-adreno
+	firmware-nothing-asteroids-adsp
+	firmware-nothing-asteroids-bluetooth
+	firmware-nothing-asteroids-cdsp
+	firmware-nothing-asteroids-ipa
+	firmware-nothing-asteroids-modem
+	firmware-nothing-asteroids-touchscreen
+	firmware-nothing-asteroids-venus
+	firmware-nothing-asteroids-wpss
+	linux-postmarketos-qcom-milos
+	make-dynpart-mappings
+	mkbootimg
+	postmarketos-base
+	soc-qcom
+	soc-qcom-modem
+	soc-qcom-qbootctl
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	modules-initfs
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+sha512sums="
+43b3a920e73e5cafc09e75d85eca6c4b914911daefa478f5b3bfcd2508235201b1735e1e234046faa8f0c32e51746c40d068472a9f5ad5dfd36adc720ab8700e  deviceinfo
+c535c211a6d594605e0e2af3536e457b4b6a4b833f26efda4dbd514597d080393a621338c274173f4633eadefc0c2ae830f7ceaa4cbe56a1e6715ff825af18f1  modules-initfs
+"
