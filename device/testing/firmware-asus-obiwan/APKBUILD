@@ -1,0 +1,102 @@
+# Maintainer: Alexander Koskovich <akoskovich@pm.me>
+pkgname=firmware-asus-obiwan
+pkgver=20260215
+pkgrel=1
+pkgdesc="Firmware for ASUS ROG Phone 3"
+subpackages="
+	$pkgname-adreno
+	$pkgname-adsp
+	$pkgname-cdsp
+	$pkgname-ipa
+	$pkgname-slpi
+	$pkgname-venus
+	$pkgname-wlan
+	"
+url="https://github.com/AKoskovich/obiwan_firmware"
+arch="aarch64"
+license="proprietary"
+makedepends="
+	pil-squasher
+	qca-swiss-army-knife
+"
+replaces="
+	linux-firmware-ath11k
+"
+options="!check !strip !archcheck !tracedeps pmb:cross-native"
+_commit="4dcd58a3b1022d0e3e115ca26645374ea4cdddc1"
+source="https://github.com/AKoskovich/obiwan_firmware/archive/$_commit/obiwan_firmware-$_commit.tar.gz"
+builddir="$srcdir/obiwan_firmware-$_commit"
+
+build() {
+	for i in *.mdt; do
+		pil-squasher "$(basename "$i" .mdt)".mbn "$i"
+	done
+}
+
+package() {
+	# parent package is empty
+	mkdir -p "$pkgdir"
+}
+
+adreno() {
+	pkgdesc="ASUS ROG Phone 3 Adreno firmware"
+
+	install -Dm644 "$builddir"/a650_zap.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+adsp() {
+	pkgdesc="ASUS ROG Phone 3 ADSP firmware"
+
+	install -Dm644 "$builddir"/adsp.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+cdsp() {
+	pkgdesc="ASUS ROG Phone 3 CDSP firmware"
+
+	install -Dm644 "$builddir"/cdsp.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+ipa() {
+	pkgdesc="ASUS ROG Phone 3 IPA firmware"
+
+	install -Dm644 "$builddir"/ipa_fws.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+	install -Dm644 "$builddir"/ipa_uc.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+slpi() {
+	pkgdesc="ASUS ROG Phone 3 SLPI firmware"
+
+	install -Dm644 "$builddir"/slpi.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+venus() {
+	pkgdesc="ASUS ROG Phone 3 venus firmware"
+
+	install -Dm644 "$builddir"/venus.mbn -t \
+		"$subpkgdir/usr/lib/firmware/qcom/sm8250/asus/obiwan/"
+}
+
+wlan() {
+	pkgdesc="ASUS ROG Phone 3 WLAN firmware"
+
+	cd "$builddir"
+
+	ath11k-bdencoder -c board-2.json
+
+	install -Dm644 "$builddir/amss20.bin" \
+		"$subpkgdir/usr/lib/firmware/ath11k/QCA6390/hw2.0/amss.bin"
+	install -Dm644 "$builddir/board-2.bin" -t \
+		"$subpkgdir/usr/lib/firmware/ath11k/QCA6390/hw2.0/"
+	install -Dm644 "$builddir/m3.bin" -t \
+		"$subpkgdir/usr/lib/firmware/ath11k/QCA6390/hw2.0/"
+}
+
+sha512sums="
+7ea82104a42763101ab57d662339968e45e37949d05bf25ea2a77f817ca44c6dcf5cf20ba54c8647e9bddb025002b746abc0c64a242a988b2069e884ccae7b9a  obiwan_firmware-4dcd58a3b1022d0e3e115ca26645374ea4cdddc1.tar.gz
+"

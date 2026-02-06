@@ -1,0 +1,44 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer=""
+pkgname=device-asus-obiwan
+pkgdesc="ASUS ROG Phone 3"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	android-tools
+	firmware-asus-obiwan-adreno
+	firmware-asus-obiwan-adsp
+	firmware-asus-obiwan-cdsp
+	firmware-asus-obiwan-ipa
+	firmware-asus-obiwan-slpi
+	firmware-asus-obiwan-venus
+	firmware-asus-obiwan-wlan
+	linux-firmware-qca
+	linux-firmware-qcom
+	linux-postmarketos-stable
+	make-dynpart-mappings
+	mkbootimg
+	postmarketos-base
+	soc-qcom
+	soc-qcom-qbootctl
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+sha512sums="
+51f11ab53dfcedbd441bb9d6169ce343b5e12b7203c0ab26edc3d88b704fa05d5cbe1d6f8b588b395293cd314d406ea9f265f08b425c87a45b563a78fb603d6f  deviceinfo
+"
