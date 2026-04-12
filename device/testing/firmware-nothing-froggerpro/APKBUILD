@@ -1,0 +1,118 @@
+# Maintainer: Alexander Koskovich <akoskovich@pm.me>
+pkgname=firmware-nothing-froggerpro
+pkgver=20260412
+pkgrel=0
+pkgdesc="Firmware for Nothing Phone (4a) Pro"
+subpackages="
+	$pkgname-adreno
+	$pkgname-adsp
+	$pkgname-bluetooth
+	$pkgname-cdsp
+	$pkgname-ipa
+	$pkgname-modem
+	$pkgname-iris
+	$pkgname-wpss
+	"
+url="https://github.com/AKoskovich/froggerpro_firmware"
+arch="aarch64"
+license="proprietary"
+makedepends="
+	pil-squasher
+	qca-swiss-army-knife
+"
+replaces="
+	linux-firmware-ath11k
+"
+options="!check !strip !archcheck !tracedeps pmb:cross-native"
+_commit="74d6a0560018b0264834d6deb7ca0df72f170962"
+source="https://github.com/AKoskovich/froggerpro_firmware/archive/$_commit/froggerpro_firmware-$_commit.tar.gz"
+builddir="$srcdir/froggerpro_firmware-$_commit"
+
+build() {
+	for i in *.mdt; do
+		pil-squasher "$(basename "$i" .mdt)".mbn "$i"
+	done
+}
+
+package() {
+	# parent package is empty
+	mkdir -p "$pkgdir"
+}
+
+adreno() {
+	pkgdesc="Nothing Phone (4a) Pro adreno firmware"
+
+	install -Dm644 "$builddir"/gen70e00_zap.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+
+	install -Dm644 "$builddir"/gen71700_gmu.bin -t \
+		"$subpkgdir/lib/firmware/qcom/"
+	install -Dm644 "$builddir"/gen70e00_sqe.fw -t \
+		"$subpkgdir/lib/firmware/qcom/"
+}
+
+adsp() {
+	pkgdesc="Nothing Phone (4a) Pro adsp firmware"
+
+	install -Dm644 "$builddir"/adsp*.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+}
+
+bluetooth() {
+	pkgdesc="Nothing Phone (4a) Pro bluetooth firmware"
+
+	install -Dm644 "$builddir"/msbtfw12.mbn -t \
+		"$subpkgdir/lib/firmware/qca/"
+	install -Dm644 "$builddir"/msnv12.bin -t \
+		"$subpkgdir/lib/firmware/qca/"
+}
+
+cdsp() {
+	pkgdesc="Nothing Phone (4a) Pro cdsp firmware"
+
+	install -Dm644 "$builddir"/cdsp*.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+}
+
+ipa() {
+	pkgdesc="Nothing Phone (4a) Pro ipa firmware"
+
+	install -Dm644 "$builddir"/ipa_fws.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+}
+
+modem() {
+	pkgdesc="Nothing Phone (4a) Pro modem firmware"
+
+	install -Dm644 "$builddir"/modem*.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+
+	cp -r "$builddir"/modem_pr/ \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+	find "$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/" \
+		-type f -exec chmod 0644 {} \;
+}
+
+iris() {
+	pkgdesc="Nothing Phone (4a) Pro Iris firmware"
+
+	install -Dm644 "$builddir"/vpu30_2v.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+}
+
+wpss() {
+	pkgdesc="Nothing Phone (4a) Pro wpss firmware"
+
+	cd "$builddir"
+
+	ath11k-bdencoder -c board-2.json
+
+	install -Dm644 "$builddir/board-2.bin" -t \
+		"$subpkgdir/lib/firmware/ath11k/WCN6750/hw1.0"
+	install -Dm644 "$builddir"/wpss.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/eliza/nothing/froggerpro/"
+}
+
+sha512sums="
+ec3de9b218052a8dfbbc35904909bbcaebcbd44358dbdd203122ca1fb3c6e627fd56f44de33a940d600fccb6262356cc44b05dacb9a1357e74bb2c008d9938db  froggerpro_firmware-74d6a0560018b0264834d6deb7ca0df72f170962.tar.gz
+"

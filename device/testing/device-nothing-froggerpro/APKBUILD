@@ -1,0 +1,48 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="Alexander Koskovich <akoskovich@pm.me>"
+pkgname=device-nothing-froggerpro
+pkgdesc="Nothing Phone (4a) Pro"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	android-tools
+	firmware-nothing-froggerpro-adreno
+	firmware-nothing-froggerpro-adsp
+	firmware-nothing-froggerpro-bluetooth
+	firmware-nothing-froggerpro-cdsp
+	firmware-nothing-froggerpro-ipa
+	firmware-nothing-froggerpro-modem
+	firmware-nothing-froggerpro-iris
+	firmware-nothing-froggerpro-wpss
+	linux-postmarketos-mainline
+	make-dynpart-mappings
+	mkbootimg
+	postmarketos-base
+	soc-qcom
+	soc-qcom-modem
+	soc-qcom-qbootctl
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	kernel-cmdline.conf
+	modules-initfs
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+sha512sums="
+94ed104f25d592469b052390d73d28d13b52c4cb2d8811536a89dafe0b90726410dc8f4b296e413bf29960de082fa061fcb9f6c83824044fcc771f6877732983  deviceinfo
+4072d5ce1519b82eca709a0cb1046eb1ef754cc7f2962d124dfa69d6d168f68c99625ba66521dde1be373f91a65c0ae6e91a647e3c1739343f7dc21b1e67e17f  kernel-cmdline.conf
+c535c211a6d594605e0e2af3536e457b4b6a4b833f26efda4dbd514597d080393a621338c274173f4633eadefc0c2ae830f7ceaa4cbe56a1e6715ff825af18f1  modules-initfs
+"
